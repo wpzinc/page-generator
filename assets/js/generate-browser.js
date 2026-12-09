@@ -285,6 +285,7 @@ function pageGeneratorProGenerateBrowserStopped() {
 				data:      {
 					id:     page_generator_pro_generate_browser.id,
 					action: page_generator_pro_generate_browser.action_on_finished,
+					nonce:  page_generator_pro_generate_browser.nonce,
 				},
 				error: function ( a, b, c ) {
 				},

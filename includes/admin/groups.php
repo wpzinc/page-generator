@@ -481,6 +481,11 @@ class Page_Generator_Pro_Groups {
 	 */
 	public function run_action( $action, $id, $redirect = false ) {
 
+		// Bail if the user cannot generate, test or delete generated content.
+		if ( in_array( $action, array( 'generate', 'test', 'trash_generated_content', 'delete_generated_content', 'cancel_generation' ), true ) && ! current_user_can( apply_filters( 'page_generator_pro_admin_admin_menu_minimum_capability', 'manage_options' ) ) ) {
+			return;
+		}
+
 		switch ( $action ) {
 
 			/**
@@ -490,7 +495,7 @@ class Page_Generator_Pro_Groups {
 				// Validate group before passing this request through.
 				$result = $this->validate( $id );
 				if ( $result ) {
-					wp_safe_redirect( 'admin.php?page=' . $this->base->plugin->name . '-generate&id=' . $id . '&type=content' );
+					wp_safe_redirect( add_query_arg( 'nonce', wp_create_nonce( 'page-generator-generate' ), 'admin.php?page=' . $this->base->plugin->name . '-generate&id=' . $id . '&type=content' ) );
 					die;
 				}
 				break;

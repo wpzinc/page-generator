@@ -383,11 +383,16 @@ class Page_Generator_Pro_Admin {
 	 * @param   mixed  $screen_option  The value to save instead of the option value. Default false (to skip saving the current option).
 	 * @param   string $option         The option name.
 	 * @param   string $value          The option value.
-	 * @return  string                  The option value
+	 * @return  bool|int                The option value
 	 */
-	public function set_screen_options( $screen_option, $option, $value ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter
+	public function set_screen_options( $screen_option, $option, $value ) {
 
-		return $value;
+		// Only save this Plugin's screen option.
+		if ( 'page_generator_pro_keywords_per_page' !== $option ) {
+			return $screen_option;
+		}
+
+		return absint( $value );
 
 	}
 
@@ -763,16 +768,23 @@ class Page_Generator_Pro_Admin {
 		// Setup notices class, enabling persistent storage.
 		$this->base->get_class( 'notices' )->set_key_prefix( 'page_generator_pro_' . wp_get_current_user()->ID );
 
+		// Bail if the nonce is missing or invalid.
+		if ( ! isset( $_REQUEST['nonce'] ) || ! wp_verify_nonce( sanitize_key( $_REQUEST['nonce'] ), 'page-generator-generate' ) ) {
+			$this->base->get_class( 'notices' )->add_error_notice( __( 'The link you followed has expired. Please try again.', 'page-generator' ) );
+			include_once $this->base->plugin->folder . 'views/admin/notices.php';
+			return;
+		}
+
 		// Bail if no Group ID was specified.
-		if ( ! isset( $_REQUEST['id'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		if ( ! isset( $_REQUEST['id'] ) ) {
 			$this->base->get_class( 'notices' )->add_error_notice( __( 'No Group ID was specified.', 'page-generator' ) );
 			include_once $this->base->plugin->folder . 'views/admin/notices.php';
 			return;
 		}
 
 		// Get Group ID and Type.
-		$id   = absint( $_REQUEST['id'] ); // phpcs:ignore WordPress.Security.NonceVerification
-		$type = ( isset( $_REQUEST['type'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['type'] ) ) : 'content' ); // phpcs:ignore WordPress.Security.NonceVerification
+		$id   = absint( $_REQUEST['id'] );
+		$type = ( isset( $_REQUEST['type'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['type'] ) ) : 'content' );
 
 		// Get groups class.
 		$group = $this->base->get_class( 'groups' );

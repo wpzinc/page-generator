@@ -19,7 +19,7 @@
 		</span>
 
 		<span class="generate">
-			<a href="<?php echo esc_attr( admin_url( 'admin.php?page=' . $this->base->plugin->name . '-generate&id=' . $group_id . '&type=' . $this->settings['group_type'] ) ); ?>" class="button button-primary"><?php esc_html_e( 'Generate via Browser', 'page-generator' ); ?></a>
+			<a href="<?php echo esc_attr( wp_nonce_url( admin_url( 'admin.php?page=' . $this->base->plugin->name . '-generate&id=' . $group_id . '&type=' . $this->settings['group_type'] ), 'page-generator-generate', 'nonce' ) ); ?>" class="button button-primary"><?php esc_html_e( 'Generate via Browser', 'page-generator' ); ?></a>
 		</span>
 	</div>
 </div>
