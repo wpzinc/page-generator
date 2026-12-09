@@ -85,6 +85,11 @@ class Page_Generator_Pro_AJAX {
 		// Verify nonce.
 		check_ajax_referer( 'search_authors', 'nonce' );
 
+		// Bail if the user cannot list users.
+		if ( ! current_user_can( 'list_users' ) ) {
+			wp_send_json_error( __( 'You do not have permission to perform this action.', 'page-generator' ) );
+		}
+
 		// Bail if no query is specified.
 		if ( ! isset( $_REQUEST['query'] ) ) {
 			return wp_send_json_error( __( 'No query was specified.', 'page-generator' ) );
@@ -227,12 +232,7 @@ class Page_Generator_Pro_AJAX {
 	public function after_generated_content() {
 
 		// Validate.
-		$group = $this->generate_validation();
-
-		// Bail if the user cannot access the Plugin.
-		if ( ! current_user_can( apply_filters( 'page_generator_pro_admin_admin_menu_minimum_capability', 'manage_options' ) ) ) {
-			wp_send_json_error( __( 'You do not have permission to perform this action.', 'page-generator' ) );
-		}
+		$group = $this->generate_validation( 'page-generator-pro-generate-browser' );
 
 		/**
 		 * Runs any actions after Generate Content has finished.
@@ -267,6 +267,11 @@ class Page_Generator_Pro_AJAX {
 		// Validate nonce.
 		if ( $action ) {
 			check_ajax_referer( $action, 'nonce' );
+		}
+
+		// Bail if the user cannot access the Plugin.
+		if ( ! current_user_can( apply_filters( 'page_generator_pro_admin_admin_menu_minimum_capability', 'manage_options' ) ) ) {
+			wp_send_json_error( __( 'You do not have permission to perform this action.', 'page-generator' ) );
 		}
 
 		// Sanitize inputs.

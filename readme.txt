@@ -3,9 +3,9 @@ Contributors: n7studios,wpzinc
 Donate link: https://www.wpzinc.com/plugins/page-generator-pro
 Tags: landing pages, bulk page, local seo, programmatic seo, seo
 Requires at least: 5.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.8
+Stable tag: 1.8.9
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -131,6 +131,11 @@ There are no limits on the number of Pages that can be generated with our mass p
 4. Viewing a generated WordPress Page
 
 == Changelog ==
+
+= 1.8.9 (2026-12-09) =
+* Security: Check user capabilities when generating, trashing or deleting generated content, and searching authors
+* Security: Generate via Browser: Require a valid nonce
+* Security: Screen Options: Only save this Plugin's screen option
 
 = 1.8.8 (2026-11-23) =
 * Fix: Content Groups: Check user capabilities when finishing generation
